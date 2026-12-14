@@ -67,7 +67,7 @@ namespace Microsoft.Build.Locator
 
             return new VisualStudioInstance(
                 name: ".NET Core SDK",
-                path: dotNetSdkPath,
+                path: Path.GetFullPath(dotNetSdkPath),
                 version: new Version(major, minor, patch),
                 discoveryType: DiscoveryType.DotNetSdk);
         }
@@ -81,6 +81,10 @@ namespace Microsoft.Build.Locator
                 AddUnmanagedDllResolver();
 
                 bestSdkPath = GetSdkFromGlobalSettings(workingDirectory);
+                if (!string.IsNullOrEmpty(bestSdkPath))
+                {
+                    bestSdkPath = Path.GetFullPath(bestSdkPath);
+                }
                 allAvailableSdks = GetAllAvailableSDKs(allowAllDotnetLocations).ToArray();
             }
             finally
