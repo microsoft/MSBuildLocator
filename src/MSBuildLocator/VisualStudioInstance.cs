@@ -14,7 +14,7 @@ namespace Microsoft.Build.Locator
         internal VisualStudioInstance(string name, string path, Version version, DiscoveryType discoveryType)
         {
             Name = name;
-            VisualStudioRootPath = path;
+            VisualStudioRootPath = Path.GetFullPath(path);
             Version = version;
             DiscoveryType = discoveryType;
 

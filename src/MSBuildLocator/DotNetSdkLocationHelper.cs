@@ -67,7 +67,7 @@ namespace Microsoft.Build.Locator
 
             return new VisualStudioInstance(
                 name: ".NET Core SDK",
-                path: Path.GetFullPath(dotNetSdkPath),
+                path: dotNetSdkPath,
                 version: new Version(major, minor, patch),
                 discoveryType: DiscoveryType.DotNetSdk);
         }

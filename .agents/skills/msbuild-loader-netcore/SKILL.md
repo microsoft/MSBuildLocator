@@ -61,8 +61,9 @@ SDK discovery is cross-platform, but executable names, hostfxr library loading, 
   `<dotnetPath>\dotnet(.exe)`.
 - Default query returns the best SDK first, then unique SDK versions
   newest-first from the available SDKs.
-- SDK paths returned by hostfxr are normalized with `Path.GetFullPath` before
-  exposure and before comparing against the SDK selected by `global.json`.
+- SDK paths returned by hostfxr are normalized with `Path.GetFullPath` (in the
+  `VisualStudioInstance` constructor) before exposure; the `global.json`-selected
+  SDK path is normalized the same way before comparison.
 
 ## Widening flags
 - `AllowQueryAllRuntimeVersions` / `VisualStudioInstanceQueryOptions.AllowAllRuntimeVersions`

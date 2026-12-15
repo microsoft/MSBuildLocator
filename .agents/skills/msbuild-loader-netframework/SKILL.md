@@ -42,6 +42,9 @@ and cross-cutting conventions, see `AGENTS.md`.
   with `Microsoft.Component.MSBuild`; yields `DiscoveryType.VisualStudioSetup`.
 - `DiscoveryType.DotNetSdk` exists in the enum but belongs to the Core path; net46
   `GetInstances(...)` does not call SDK discovery.
+- The `VisualStudioInstance` constructor normalizes the root path with
+  `Path.GetFullPath`, so `VSINSTALLDIR` values with mixed separators or `..`
+  segments are exposed in canonical form.
 
 ## What net46 does NOT do
 - No `AssemblyLoadContext`, `hostfxr`, or `.NET SDK` discovery — those are

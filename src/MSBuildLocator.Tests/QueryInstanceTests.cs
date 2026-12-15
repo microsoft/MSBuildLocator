@@ -25,6 +25,28 @@ namespace Microsoft.Build.Locator.Tests
 #endif
         }
 
+        [Theory]
+        [InlineData(DiscoveryType.DeveloperConsole)]
+        [InlineData(DiscoveryType.VisualStudioSetup)]
+        public void VisualStudioInstancePathIsNormalized(DiscoveryType discoveryType)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "VS", "..", "Enterprise") + Path.DirectorySeparatorChar;
+            if (Path.DirectorySeparatorChar == '\\')
+            {
+                root = root.Replace(@"\VS\", "/VS/");
+            }
+
+            var instance = new VisualStudioInstance("DEVCONSOLE", root, new Version(17, 0), discoveryType);
+
+            instance.VisualStudioRootPath.ShouldBe(Path.GetFullPath(root));
+            instance.VisualStudioRootPath.ShouldNotContain("..");
+            instance.MSBuildPath.ShouldBe(Path.Combine(Path.GetFullPath(root), "MSBuild", "Current", "Bin"));
+            if (Path.DirectorySeparatorChar == '\\')
+            {
+                instance.MSBuildPath.ShouldNotContain("/");
+            }
+        }
+
 #if NETCOREAPP
         [Fact]
         public void SdkInstancePathIsNormalized()
