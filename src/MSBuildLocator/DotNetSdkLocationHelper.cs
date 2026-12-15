@@ -81,6 +81,10 @@ namespace Microsoft.Build.Locator
                 AddUnmanagedDllResolver();
 
                 bestSdkPath = GetSdkFromGlobalSettings(workingDirectory);
+                if (!string.IsNullOrEmpty(bestSdkPath))
+                {
+                    bestSdkPath = Path.GetFullPath(bestSdkPath);
+                }
                 allAvailableSdks = GetAllAvailableSDKs(allowAllDotnetLocations).ToArray();
             }
             finally
